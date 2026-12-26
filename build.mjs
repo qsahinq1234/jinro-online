@@ -13,6 +13,8 @@ await build({
   format: "esm",
   platform: "browser",
   target: ["es2022"],
+  // Source files don't import React; they rely on the automatic JSX runtime.
+  jsx: "automatic",
   minify: true,
   outfile: "public/app.js",
   define: { "process.env.NODE_ENV": '"production"' },
