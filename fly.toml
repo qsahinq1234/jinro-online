@@ -1,0 +1,27 @@
+# Fly.io config example. Rename `app` to a unique name, then:
+#   fly launch --no-deploy   (or edit this file by hand)
+#   fly deploy --ha=false    (single Machine keeps it inside the free $5)
+app = "jinro-online"
+primary_region = "nrt" # Tokyo
+
+[build]
+
+[env]
+  PORT = "8080"
+  # Optional persistence: attach a volume and set
+  # DATA_FILE = "/data/jinro.json" with a [mounts] section below.
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# [[mounts]]
+#   source = "jinro_data"
+#   destination = "/data"

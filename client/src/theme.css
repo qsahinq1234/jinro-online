@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1026;
+  --surface: #141a33;
+  --text: #f5f0e6;
+  --dim: #a8aec4;
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #f2c14e;
+  --on-accent: #0b1026;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+/* Standalone port: replaces tailwindcss-safe-area's pb-safe-offset-4. */
+.pb-safe-offset-4 { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
