@@ -12,7 +12,7 @@ await build({
   bundle: true,
   format: "esm",
   platform: "browser",
-  target: ["es2022"],
+  target: ["es2020"],
   // Source files don't import React; they rely on the automatic JSX runtime.
   jsx: "automatic",
   minify: true,

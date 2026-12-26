@@ -6,10 +6,25 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>人狼の村オンライン</title>
-    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/app.css?v=3" />
+    <style>body{background:#0b1026;color:#f5f0e6;font-family:sans-serif;margin:0}</style>
   </head>
   <body>
-    <div data-app-root=""></div>
-    <script src="/app.js" type="module"></script>
+    <div data-app-root="">
+      <p id="boot-msg" style="padding:24px;line-height:1.7">人狼の村オンラインを読み込んでいます…</p>
+    </div>
+    <script>
+      // If the bundle fails to load/run, say so instead of a dark screen.
+      window.__bootTimer = setTimeout(function () {
+        var el = document.getElementById("boot-msg");
+        if (el) el.innerHTML = "読み込みに失敗しました。通信環境を確認して、ページを再読み込みしてください。" +
+          '<br><button type="button" onclick="location.reload()" style="min-height:48px;padding:0 20px;border-radius:12px;border:0;background:#f2c14e;font-weight:900;margin-top:12px">再読み込み</button>';
+      }, 12000);
+      window.addEventListener("error", function (e) {
+        var el = document.getElementById("boot-msg");
+        if (el && e && e.message) el.textContent = "起動エラー: " + e.message + "（再読み込みしてください）";
+      });
+    </script>
+    <script src="/app.js?v=3" type="module"></script>
   </body>
 </html>

@@ -9,6 +9,7 @@
 // seats it should not hear.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
+import { newId } from "./safe";
 
 export interface VoicePeer {
   seat: number;
@@ -503,7 +504,7 @@ export function useVoiceChat(opts: Options) {
       return;
     }
     try {
-      const session = crypto.randomUUID();
+      const session = newId();
       const res = await api.voiceJoin({ code, token, session });
       if (!res.ok) throw new Error("voiceJoin failed");
       if (stale()) {

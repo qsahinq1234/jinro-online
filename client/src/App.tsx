@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Actions } from "../../server/src/actions";
 import { api, type ApiResponse } from "./api";
+import { newId, storage } from "./safe";
 
 // Standalone port: FIELDS only carried form-field metadata in the Space
 // version; plain inputs work the same here.
@@ -27,10 +28,10 @@ const ROLE_INFO: Record<string, { name: string; desc: string; cls: string }> = {
 };
 
 function getToken(): string {
-  let t = localStorage.getItem("werewolf-token");
+  let t = storage.get("werewolf-token");
   if (!t) {
-    t = crypto.randomUUID();
-    localStorage.setItem("werewolf-token", t);
+    t = newId();
+    storage.set("werewolf-token", t);
   }
   return t;
 }
@@ -38,9 +39,9 @@ function getToken(): string {
 export function App() {
   const queryClient = useQueryClient();
   const [token] = useState(getToken);
-  const [name, setName] = useState(() => localStorage.getItem("werewolf-name") ?? "");
+  const [name, setName] = useState(() => storage.get("werewolf-name") ?? "");
   const [codeInput, setCodeInput] = useState("");
-  const [code, setCode] = useState<string | null>(() => localStorage.getItem("werewolf-room"));
+  const [code, setCode] = useState<string | null>(() => storage.get("werewolf-room"));
   const [notice, setNotice] = useState("");
   const [pendingTarget, setPendingTarget] = useState<number | null>(null);
   const [chatText, setChatText] = useState("");
@@ -101,7 +102,7 @@ export function App() {
     if (res.state) {
       queryClient.setQueryData(["room", res.state.code, token], res);
       setCode(res.state.code);
-      localStorage.setItem("werewolf-room", res.state.code);
+      storage.set("werewolf-room", res.state.code);
     }
   };
   const mut = <T,>(fn: (args: T) => Promise<ApiResponse<typeof api, "getState">>) =>
@@ -117,7 +118,7 @@ export function App() {
     onSuccess: (res) => {
       if (res.ok) {
         setCode(null);
-        localStorage.removeItem("werewolf-room");
+        storage.remove("werewolf-room");
         setNotice("");
       } else applyResult(res);
     },
@@ -137,6 +138,8 @@ export function App() {
     code: code as string, token, target: claimTarget as number, result: claimResult,
   }));
   const claimHunter = mut(() => api.claimHunter({ code: code as string, token }));
+
+  useEffect(() => { clearTimeout((window as unknown as { __bootTimer?: number }).__bootTimer); }, []);
 
   // Heartbeat + deadline ticking
   useEffect(() => {
@@ -245,7 +248,7 @@ export function App() {
 
   const submitName = (fn: () => void) => {
     if (!name.trim()) { setNotice("名前を入力してください。"); return; }
-    localStorage.setItem("werewolf-name", name.trim());
+    storage.set("werewolf-name", name.trim());
     fn();
   };
 
@@ -904,7 +907,7 @@ export function App() {
                 <button
                   type="button"
                   className="mt-3 block min-h-11 rounded-xl border border-white/20 px-4 font-bold"
-                  onClick={() => { setCode(null); localStorage.removeItem("werewolf-room"); }}
+                  onClick={() => { setCode(null); storage.remove("werewolf-room"); }}
                 >
                   トップに戻る
                 </button>

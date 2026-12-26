@@ -87,7 +87,7 @@ const server = createServer(async (req, res) => {
     const data = await readFile(filePath);
     res.writeHead(200, {
       "content-type": MIME[extname(filePath)] || "application/octet-stream",
-      "cache-control": rel === "index.html" ? "no-cache" : "public, max-age=3600",
+      "cache-control": "no-cache",
     });
     res.end(data);
   } catch {
